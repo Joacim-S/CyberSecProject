@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <title>Polls</title>
+  </head>
+  <body>
+    {% if latest_question_list %}
+      <ul>
+        {% for question in latest_question_list %}
+          <li><a href="{% url 'polls:detail' question.id %}">{{ question.question_text }}</a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No polls are available.</p>
+    {% endif %}
+    {% if user %}
+      <a href="{% url 'polls:logout' %}" class="button-class">Logout</a>
+      <a href="{% url 'polls:create' %}" class="button-class">Create poll</a>
+    {% else %}
+      <a href="{% url 'polls:login' %}" class="button-class">Login</a>
+      <a href="{% url 'polls:register' %}" class="button-class">Register</a>
+    {% endif %}
+    <form method = "post">
+      {% csrf_token %}
+      <input type="text" name="query" placeholder="Search polls..." />
+      <button type="submit">Search</button>
+    </form>
+  </body>
+</html>

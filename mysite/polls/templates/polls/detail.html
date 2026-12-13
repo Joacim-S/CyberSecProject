@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <title>Question</title>
+  </head>
+  <body>
+      <form action="{% url 'polls:vote' question.id %}" method="post">
+        {% csrf_token %}
+        <fieldset>
+            <legend><h1>{{ question.question_text }}</h1></legend>
+            {% if error_message %}<p><strong>{{ error_message }}</strong></p>{% endif %}
+            {% for choice in question.choice_set.all %}
+                <input type="radio" name="choice" id="choice{{ forloop.counter }}" value="{{ choice.id }}">
+                <label for="choice{{ forloop.counter }}">{{ choice.choice_text }}</label><br>
+            {% endfor %}
+        </fieldset>
+        <input type="submit" value="Vote">
+        <a href="{% url 'polls:index' %}">Front page</a>
+      </form>
+      {% if user.id == question.user_id %}
+        <form action="{% url 'polls:delete' question.id %}" method="post">
+          {% csrf_token %}
+          <button type="submit">Delete</button>
+      </form>
+      {% endif %}
+  </body>
+</html>
